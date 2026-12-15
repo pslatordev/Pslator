@@ -1,7 +1,7 @@
-import {X64Sandbox,parseHexBytes} from "./core/cpu.js";
-import {inspectPackage} from "./formats/pkg.js";
-import {inspectElf} from "./formats/elf.js";
-import {OrbisKernelStub,HLE_STATUS} from "./platform/hle.js";
+import {X64Sandbox,parseHexBytes} from "./cpu.js";
+import {inspectPackage} from "./pkg.js";
+import {inspectElf} from "./elf.js";
+import {OrbisKernelStub,HLE_STATUS} from "./hle.js";
 const $=s=>document.querySelector(s);
 const colors=[["#244f76","#091a2b"],["#8b302d","#210c14"],["#a17628","#211509"],["#2b6870","#071c28"],["#62418b","#180e29"],["#7b344c","#1e0a18"],["#345b8b","#0a1a31"]];
 const demo=[{id:"uno",name:"UNO",titleId:"CUSA04040",platform:"PS4",glyph:"UNO",desc:"Sample library entry. Add your own legally obtained package to inspect its header."},{id:"sample1",name:"Game Library",titleId:"—",platform:"PS4",glyph:"◈",desc:"Your locally managed collection."},{id:"sample2",name:"PS5 Collection",titleId:"—",platform:"PS5",glyph:"✦",desc:"PS5 library entries can be recorded here; execution is not implemented."}];
