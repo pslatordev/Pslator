@@ -6,7 +6,7 @@ const $=s=>document.querySelector(s);
 const colors=[["#244f76","#091a2b"],["#8b302d","#210c14"],["#a17628","#211509"],["#2b6870","#071c28"],["#62418b","#180e29"],["#7b344c","#1e0a18"],["#345b8b","#0a1a31"]];
 const demo=[{id:"uno",name:"UNO",titleId:"CUSA04040",platform:"PS4",glyph:"UNO",desc:"Sample library entry. Add your own legally obtained package to inspect its header."},{id:"sample1",name:"Game Library",titleId:"—",platform:"PS4",glyph:"◈",desc:"Your locally managed collection."},{id:"sample2",name:"PS5 Collection",titleId:"—",platform:"PS5",glyph:"✦",desc:"PS5 library entries can be recorded here; execution is not implemented."}];
 let games=readLibrary(),selected=0,scans=0,cpuRuns=0;
-function readLibrary(){try{return JSON.parse(localStorage.getItem("pslator5-v100"))||demo}catch{return demo}}
+function readLibrary(){try{const stored=JSON.parse(localStorage.getItem("pslator5-v100"));return Array.isArray(stored)?stored.filter(g=>g&&typeof g==="object"&&!Array.isArray(g)&&typeof g.name==="string"):demo}catch{return demo}}
 function save(){try{localStorage.setItem("pslator5-v100",JSON.stringify(games))}catch{notify("Browser storage is full")}}
 function notify(s){const t=$("#toast");t.textContent=s;t.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove("show"),2400)}
 function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
