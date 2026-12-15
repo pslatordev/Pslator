@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a10"><meta name="description" content="PSLATOR 5 browser-based console-inspired game library and experimental runtime">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg"><link rel="stylesheet" href="./style.css">
+<title>PSLATOR 5</title>
+</head>
+<body>
+<div class="wallpaper" id="wallpaper"></div><div class="grain"></div>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">P<span>5</span></span><span class="brandname">PSLATOR</span></div>
+  <nav class="tabs"><button class="tab active" data-tab="games">Games</button><button class="tab" data-tab="media">Media</button></nav>
+  <div class="toptools"><button id="search" class="tool" aria-label="Search">⌕</button><button id="controller" class="tool" aria-label="Controller">⌘</button><button id="settings" class="tool" aria-label="Settings">⚙</button><div class="user"><span class="avatar">S</span><span>PLAYER</span></div><time id="clock">--:--</time></div>
+</header>
+<main>
+<section class="game-strip-section">
+  <div class="strip-label">GAMES <span id="collectionCount">· 0 TITLES</span></div>
+  <div class="strip-shell"><button class="strip-arrow left" id="left" aria-label="Previous game">‹</button><div id="gameStrip" class="game-strip" tabindex="0" aria-label="Horizontal game carousel"></div><button class="strip-arrow right" id="right" aria-label="Next game">›</button></div>
+  <div class="strip-foot"><span>← → NAVIGATE</span><span>SELECT A GAME TO OPEN ITS HUB</span></div>
+</section>
+<section class="hub" id="hub">
+  <div class="hub-backdrop" id="hubBackdrop"></div><div class="hub-shade"></div>
+  <div class="hub-content"><div class="kicker"><i></i><span id="hubPlatform">YOUR GAME LIBRARY</span></div><h1 id="hubTitle">Welcome to PSLATOR 5</h1><p id="hubDescription">A console-inspired browser game library and experimental runtime.</p>
+    <div class="hub-buttons"><button class="btn-primary" id="openGame">Game details <span>›</span></button><button class="btn-secondary" id="import">＋ Import package</button></div>
+    <div class="hub-meta"><span id="hubTitleId">LOCAL LIBRARY</span><span class="separator">•</span><span id="hubVersion">BROWSER EDITION 1.0.0</span></div>
+  </div>
+  <div class="hub-decoration"><div class="halo"></div><div class="halo2"></div><span>PS</span></div>
+</section>
+<section class="dashboard">
+ <article class="panel activity"><div class="panel-heading">SYSTEM OVERVIEW <span class="live"><i></i> ONLINE</span></div><div class="metrics"><div><strong id="gameCount">0</strong><small>Library titles</small></div><div><strong id="packageCount">0</strong><small>Packages scanned</small></div><div><strong id="cpuCount">0</strong><small>CPU test runs</small></div></div><div class="meter"><i id="meterFill"></i></div><small class="panel-note">Local browser storage · metadata only</small></article>
+ <article class="panel runtime"><div class="panel-heading">EXPERIMENTAL RUNTIME <span class="tag">DEV BUILD</span></div><div class="runtime-row"><span class="runtime-icon">⌁</span><div><b>x86-64 instruction sandbox</b><small>Limited educational interpreter · not a console CPU</small></div><span class="state" id="cpuState">READY</span></div><div class="runtime-row"><span class="runtime-icon">▧</span><div><b>WebGPU capability</b><small id="gpuState">Checking browser support…</small></div><span class="state" id="gpuBadge">CHECK</span></div><button class="inline-link" id="cpuLab">Open CPU test bench →</button></article>
+ <article class="panel quick"><div class="panel-heading">QUICK ACCESS</div><button id="import2">＋ <span>Import .pkg / .fpkg</span></button><button id="backup">⇧ <span>Export library backup</span></button><button id="diagnostics">◉ <span>System diagnostics</span></button><button id="about">ⓘ <span>About this build</span></button></article>
+</section>
+</main>
+<footer><span>PSLATOR 5 <b>·</b> BROWSER EDITION 1.0.0</span><span>BUILT FOR THE WEB <b>·</b> EXPERIMENTAL</span></footer>
+<input id="fileInput" type="file" accept=".pkg,.fpkg,application/octet-stream" hidden>
+<div class="overlay" id="overlay"><section class="dialog"><button class="x" id="close">×</button><div class="dialog-kicker" id="dialogKicker">PSLATOR 5</div><h2 id="dialogTitle">Details</h2><div id="dialogBody"></div><div class="dialog-actions" id="dialogActions"></div></section></div>
+<div class="toast" id="toast"></div>
+<script type="module" src="./js/main.js"></script>
+</body></html>
